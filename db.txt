@@ -1,0 +1,40 @@
+USE centennial;
+
+-- Create Passenger Table
+CREATE TABLE Passenger (
+    passenger_id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(100) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    firstname VARCHAR(50) NOT NULL,
+    lastname VARCHAR(50) NOT NULL,
+    address VARCHAR(255),
+    city VARCHAR(100),
+    postalCode VARCHAR(20)
+);
+
+-- Create Flight Table
+CREATE TABLE Flight (
+    flight_id INT AUTO_INCREMENT PRIMARY KEY,
+    airline_name VARCHAR(100) NOT NULL,
+    departure_time DATETIME NOT NULL,
+    arrival_time DATETIME NOT NULL,
+    origin VARCHAR(100) NOT NULL,
+    destination VARCHAR(100) NOT NULL,
+    price DECIMAL(10,2) NOT NULL
+);
+
+-- Create Reservation Table
+CREATE TABLE Reservation (
+    reservation_id INT AUTO_INCREMENT PRIMARY KEY,
+    passenger_id INT NOT NULL,
+    flight_id INT NOT NULL,
+    booking_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    no_of_passengers INT NOT NULL,
+    total_price DECIMAL(10,2) NOT NULL,
+    status ENUM('Booked','Cancelled','Completed') DEFAULT 'Booked',
+    
+    FOREIGN KEY (passenger_id) REFERENCES Passenger(passenger_id)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (flight_id) REFERENCES Flight(flight_id)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);

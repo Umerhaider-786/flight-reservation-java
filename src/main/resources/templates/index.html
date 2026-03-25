@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Online Flight Reservation - Home</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <div class="card shadow p-4 mt-5">
+        <h2>Welcome to Online Flight Reservation System</h2>
+        <hr>
+
+        <div class="d-grid gap-3 col-6 mx-auto">
+            <a href="/passenger/signin" class="btn btn-primary">✈️ Customer Sign In</a>
+            <a href="/passenger/passenger-add" class="btn btn-success">📝 Sign Up</a>
+            <a href="/flights" class="btn btn-info">🔍 View All Flights</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

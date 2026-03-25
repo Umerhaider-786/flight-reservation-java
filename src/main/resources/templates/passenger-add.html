@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Passenger</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <h2>📝 Add Passenger</h2>
+
+    <!-- Success or error messages -->
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <form th:action="@{/passenger/passenger-add}" th:object="${passenger}" method="post">
+        <label>First Name</label>
+        <input type="text" th:field="*{firstname}" required />
+
+        <label>Last Name</label>
+        <input type="text" th:field="*{lastname}" required />
+
+        <label>Address</label>
+        <input type="text" th:field="*{address}" required />
+
+        <label>City</label>
+        <input type="text" th:field="*{city}" required />
+
+        <label>Postal Code</label>
+        <input type="text" th:field="*{postalCode}" required />
+
+		<label>Username</label>
+		<input type="text" th:field="*{username}" required />
+		
+        <label>Password</label>
+        <input type="password" th:field="*{password}" required />
+
+        <input type="submit" value="Add Profile" />
+    </form>
+
+    <div class="text-center mt-3">
+        <a href="/" class="btn btn-secondary">⬅ Back to Home</a>
+    </div>
+</div>
+
+</body>
+</html>

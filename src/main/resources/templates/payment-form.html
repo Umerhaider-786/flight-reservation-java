@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Payment</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <h2>💳 Payment</h2>
+
+    <div class="alert alert-info">
+        <strong>Reservation ID:</strong> <span th:text="${reservation.reservationId}"></span><br/>
+        <strong>Flight:</strong> <span th:text="${reservation.flight.airlineName}"></span><br/>
+        <strong>Total Price:</strong> $<span th:text="${reservation.totalPrice}"></span>
+    </div>
+
+    <form th:action="@{'/reservations/payment/confirm/' + ${reservation.reservationId}}" method="post">
+        <label for="paymentMethod">Select Payment Method:</label>
+        <select id="paymentMethod" class="form-select" name="method" required>
+            <option value="">-- Choose Payment Method --</option>
+            <option value="CARD">Credit/Debit Card</option>
+            <option value="PAYPAL">PayPal</option>
+            <option value="APPLEPAY">Apple Pay</option>
+            <option value="GOOGLEPAY">Google Pay</option>
+        </select>
+
+        <input type="submit" value="Pay Now" />
+    </form>
+
+    <div class="mt-3">
+        <a href="/reservations">⬅ Back to Reservations</a>
+    </div>
+</div>
+
+</body>
+</html>

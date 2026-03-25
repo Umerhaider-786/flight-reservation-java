@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Passenger List</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <h2>🧑‍✈️ Passenger List</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Name</th>
+                <th>City</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="p : ${passengers}">
+                <td th:text="${p.passengerId}"></td>
+                <td th:text="${p.username}"></td>
+                <td th:text="${p.firstname + ' ' + p.lastname}"></td>
+                <td th:text="${p.city}"></td>
+                <td class="actions">
+                    <a th:href="@{'/passengers/edit/' + ${p.passengerId}}" class="edit-btn">Edit</a>
+                    <a th:href="@{'/passengers/delete/' + ${p.passengerId}}" class="delete-btn"
+                       onclick="return confirm('Are you sure you want to delete this passenger?')">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="text-center">
+        <a href="/passengers/add" class="btn btn-success">+ Add New Passenger</a>
+        <a href="/" class="btn btn-secondary">Back to Home</a>
+    </div>
+</div>
+
+</body>
+</html>

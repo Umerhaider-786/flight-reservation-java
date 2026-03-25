@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Reservations</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <h2>📑 My Reservations</h2>
+	
+    <!-- No reservations message -->
+    <div th:if="${reservations.isEmpty()}" class="alert alert-info text-center">
+        You have no reservations yet. <a href="/reservations/add">Book a flight</a>.
+    </div>
+	
+	<!-- Success or error messages -->
+	<div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+	<div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <!-- Reservations table -->
+    <table th:if="${!reservations.isEmpty()}">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Flight</th>
+                <th>Passengers</th>
+                <th>Price</th>
+                <th>Departure</th>
+                <th>Arrival</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="reservation : ${reservations}">
+                <td th:text="${reservation.reservationId}"></td>
+                <td th:text="${reservation.flight.airlineName}"></td>
+                <td th:text="${reservation.noOfPassengers}"></td>
+                <td>$<span th:text="${reservation.totalPrice}"></span></td>
+                <td th:text="${#temporals.format(reservation.flight.departureTime, 'dd-MM-yyyy HH:mm')}"></td>
+                <td th:text="${#temporals.format(reservation.flight.arrivalTime, 'dd-MM-yyyy HH:mm')}"></td>
+                <td>
+                    <span th:if="${reservation.status == 'Confirmed'}" class="alert-success">Confirmed</span>
+                    <span th:if="${reservation.status == 'Cancelled'}" class="alert-danger">Cancelled</span>
+					<span th:if="${reservation.status == 'Completed'}" class="alert-success">Booked</span>
+                </td>
+                <td class="actions">
+                    <a th:href="@{'/reservations/edit/' + ${reservation.reservationId}}" class="edit-btn">Edit</a>
+                    <a th:href="@{'/reservations/cancel/' + ${reservation.reservationId}}" 
+                       class="delete-btn"
+                       onclick="return confirm('Are you sure you want to cancel this reservation?')">Cancel</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Action buttons -->
+    <div class="text-center">
+        <a href="/reservations/add" class="btn btn-success">+ New Reservation</a>
+        <a href="/passenger/passenger-edit" class="btn btn-secondary">My Profile</a>
+    </div>
+</div>
+
+</body>
+</html>

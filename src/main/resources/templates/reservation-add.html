@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Reservation</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <script>
+        function showFlightDetails() {
+            let select = document.getElementById("flightSelect");
+            let selectedOption = select.options[select.selectedIndex];
+
+            // Get attributes from option
+            let depTime = selectedOption.getAttribute("data-departure");
+            let arrTime = selectedOption.getAttribute("data-arrival");
+
+            // Display in labels
+            document.getElementById("departureLabel").innerText = depTime ? depTime : "-";
+            document.getElementById("arrivalLabel").innerText = arrTime ? arrTime : "-";
+        }
+
+        window.onload = function() {
+            showFlightDetails();
+        };
+    </script>
+</head>
+<body>
+
+<div class="container">
+    <h2>✈️ Book a Flight</h2>
+	
+	<!-- Success or error messages -->
+	<div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+	<div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <form th:action="@{/reservations/add}" th:object="${reservation}" method="POST">
+        <label for="flightSelect">Select Flight:</label>
+        <select id="flightSelect" th:field="*{flight.flightId}" onchange="showFlightDetails()">
+            <option value="">-- Select Flight --</option>
+            <option th:each="flight : ${flights}" 
+                    th:value="${flight.flightId}" 
+                    th:text="${flight.airlineName + ' | $' + flight.price}"
+                    th:attr="data-departure=${#temporals.format(flight.departureTime,'dd-MM-yyyy HH:mm')}, 
+                             data-arrival=${#temporals.format(flight.arrivalTime,'dd-MM-yyyy HH:mm')}">
+            </option>
+			
+        </select>
+
+        <label>Departure Time:</label>
+        <span id="departureLabel">-</span><br/>
+
+        <label>Arrival Time:</label>
+        <span id="arrivalLabel">-</span><br/><br/>
+
+        <label>Number of Passengers:</label>
+        <input type="number" th:field="*{noOfPassengers}" min="1" required /><br/>
+
+        <input type="submit" value="Continue to Payment" />
+    </form>
+
+    <div class="text-center mt-3">
+        <a href="/reservations">⬅ Back to Reservations</a>
+    </div>
+</div>
+
+</body>
+</html>

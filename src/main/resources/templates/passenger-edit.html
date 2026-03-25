@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Update Passenger</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <h2>✏️ Update Passenger</h2>
+	
+	<!-- Success or error messages -->
+	<div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+	<div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <form action="/passenger/update" method="POST">
+        <input type="hidden" name="passengerId" th:value="${passenger.passengerId}"/>
+
+        <label>First Name</label>
+        <input type="text" name="firstname" th:value="${passenger.firstname}" required />
+
+        <label>Last Name</label>
+        <input type="text" name="lastname" th:value="${passenger.lastname}" required />
+
+        <label>Address</label>
+        <input type="text" name="address" th:value="${passenger.address}" />
+
+        <label>City</label>
+        <input type="text" name="city" th:value="${passenger.city}" />
+
+        <label>Postal Code</label>
+        <input type="text" name="postalCode" th:value="${passenger.postalCode}" />
+		
+		<label>Username</label>
+		<input type="text" name="username" th:value="${passenger.username}" required />
+
+		<label>Password</label>
+		<input type="password" name="password" th:value="${passenger.password}" required />
+
+        <input type="submit" value="Update Passenger" />
+    </form>
+</div>
+
+</body>
+</html>
